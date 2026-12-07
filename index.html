@@ -129,6 +129,18 @@
     .chart-note { text-align: center; margin-top: 1rem; font-size: .9rem; opacity: .85; }
     .chart-note a { color: var(--gold); text-decoration: underline; }
 
+    /* Cartão de links (substitui o iframe) */
+    .info-card { background: linear-gradient(160deg,#3b2412,#24150b); border: 4px solid var(--wood); outline: 2px solid var(--gold); border-radius: 12px; padding: 1.5rem; text-align: center; }
+    .info-label { text-transform: uppercase; letter-spacing: 1px; font-size: .8rem; opacity: .8; margin-bottom: .6rem; }
+    .contract.full { justify-content: center; max-width: 100%; margin-top: 0; }
+    .contract.full code { word-break: break-all; font-size: .9rem; }
+    .links { display: grid; grid-template-columns: repeat(2, 1fr); gap: .9rem; margin-top: 1.5rem; }
+    .links a { display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: 1rem .5rem; border: 2px solid var(--wood); border-radius: 10px; background: #1a110a; font-weight: 700; transition: transform .2s, border-color .2s; }
+    .links a:hover { transform: translateY(-4px); border-color: var(--gold); color: var(--gold); }
+    .links a span { font-size: 1.8rem; }
+    .links small { font-weight: 400; opacity: .7; }
+    @media (min-width: 900px) { .links { grid-template-columns: repeat(4, 1fr); } }
+
     /* ============ COMO COMPRAR ============ */
     .how { background: var(--bg-alt); border-top: 3px solid var(--wood); border-bottom: 3px solid var(--wood); }
     .cards { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
@@ -237,17 +249,24 @@
     <section id="grafico">
       <div class="container">
         <h2 class="section-title">A Recompensa está a Crescer</h2>
-        <div class="chart-frame">
-          <iframe
-            src="https://www.defined.fi/token/worldchain/0x3bb782303d1dd8753c603ea3887524a80ded707e"
-            title="Gráfico $YOSHI – Defined.fi"
-            loading="lazy"
-            allowfullscreen></iframe>
+        <div class="info-card">
+          <p class="info-label">Contrato do token ($YOSHI · World Chain)</p>
+          <div class="contract full">
+            <code>0x3BB782303D1DD8753C603EA3887524a80Ded707E</code>
+            <button class="copy-btn" type="button">Copiar</button>
+          </div>
+
+          <div class="links">
+            <a href="https://www.defined.fi/token/worldchain/0x3bb782303d1dd8753c603ea3887524a80ded707e" target="_blank" rel="noopener noreferrer">
+              <span>📈</span> Gráfico<small>Defined.fi</small></a>
+            <a href="https://worldscan.org/token/0x3BB782303D1DD8753C603EA3887524a80Ded707E" target="_blank" rel="noopener noreferrer">
+              <span>🔎</span> Explorador<small>Worldscan</small></a>
+            <a href="https://worldchain-mainnet.explorer.alchemy.com/token/0x3BB782303D1DD8753C603EA3887524a80Ded707E?tab=holders" target="_blank" rel="noopener noreferrer">
+              <span>👥</span> Holders<small>Explorer Alchemy</small></a>
+            <a href="https://app.uniswap.org/explore/pools/worldchain/0x831ef49113e5ab1e6d1cd9bbf217370805f632025563f636a445290438bb9010?utm_source=share-pool&utm_medium=mobile" target="_blank" rel="noopener noreferrer">
+              <span>🦄</span> Pool<small>Uniswap</small></a>
+          </div>
         </div>
-        <p class="chart-note">
-          <a class="btn btn-alt" style="margin:0" href="https://www.defined.fi/token/worldchain/0x3bb782303d1dd8753c603ea3887524a80ded707e"
-             target="_blank" rel="noopener noreferrer">📈 VER GRÁFICO COMPLETO</a>
-        </p>
       </div>
     </section>
 
@@ -328,24 +347,24 @@
   <script>
     // ============ COPIAR CONTRATO ============
     const CONTRACT = '0x3BB782303D1DD8753C603EA3887524a80Ded707E';
-    const copyBtn = document.getElementById('copyBtn');
-
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(CONTRACT);
-      } catch (err) {
-        // Fallback para browsers/contextos sem clipboard API (ex.: file://)
-        const ta = document.createElement('textarea');
-        ta.value = CONTRACT;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-      }
-      copyBtn.textContent = 'Copiado!';
-      setTimeout(() => (copyBtn.textContent = 'Copiar'), 2000);
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(CONTRACT);
+        } catch (err) {
+          // Fallback para contextos sem clipboard API
+          const ta = document.createElement('textarea');
+          ta.value = CONTRACT;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        btn.textContent = 'Copiado!';
+        setTimeout(() => (btn.textContent = 'Copiar'), 2000);
+      });
     });
   </script>
 </body>
