@@ -21,3 +21,7 @@ Landing page single-page do memecoin **$YOSHI** na rede **World Chain**.
 
 ## Como ver
 Abrir `index.html` no browser (as imagens têm de estar na mesma pasta).
+
+## Idiomas e modelo
+Site bilingue PT/EN (botão no topo). `index.html` é gerado por `python3 build.py` a partir de `template.html` + `config.json`.
+Para mudar textos ou links, edita o `config.json` e volta a correr o `build.py`.

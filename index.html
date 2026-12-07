@@ -4,13 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>$YOSHI – Yoshi_Cat | O Gatuno da Quinta de Moscatel de Setúbal</title>
-  <meta name="claude:search" content="Landing page single-page para o memecoin $YOSHI (Yoshi_Cat) com estética western rústica: gato xerife, botão de compra, contrato copiável, gráfico incorporado, passos de compra e lenda. Fundo escuro, madeira, couro e dourado.">
-  <meta name="description" content="Yoshi_Cat ($YOSHI): o gatuno da Quinta de Moscatel de Setúbal. Memecoin na World Chain.">
+    <meta name="description" content="O Gatuno da Quinta de Moscatel de Setúbal. Captura o Yoshi na World Chain! · The Cat Burglar of the Moscatel Farm in Setúbal.">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="$YOSHI – Yoshi_Cat">
-  <meta property="og:description" content="O Gatuno da Quinta de Moscatel de Setúbal. Captura o Yoshi na World Chain!">
+  <meta property="og:description" content="O Gatuno da Quinta de Moscatel de Setúbal. Captura o Yoshi na World Chain! · The Cat Burglar of the Moscatel Farm in Setúbal.">
   <meta property="og:image" content="aponta_dedo.png">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -62,6 +61,14 @@
     .nav ul { display: flex; gap: 1.1rem; list-style: none; }
     .nav a { font-weight: 700; text-transform: uppercase; font-size: .85rem; letter-spacing: 1px; transition: color .2s; }
     .nav a:hover { color: var(--gold); }
+
+    .lang-btn { background: transparent; color: var(--gold); border: 2px solid var(--gold); border-radius: 6px; padding: .3rem .7rem; font-weight: 700; cursor: pointer; transition: background .2s, color .2s; }
+    .lang-btn:hover { background: var(--gold); color: #1a110a; }
+    .about { background: var(--bg-alt); border-top: 3px solid var(--wood); }
+    .about .about-text { max-width: 800px; margin: 0 auto 1.5rem; text-align: center; }
+    .about .about-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .about .about-links a { padding: .6rem 1.2rem; border: 2px solid var(--gold); border-radius: 6px; font-weight: 700; transition: background .2s, color .2s; }
+    .about .about-links a:hover { background: var(--gold); color: #1a110a; }
 
     /* ============ BOTÕES ============ */
     .btn {
@@ -119,7 +126,7 @@
     .copy-btn:active { transform: scale(.95); }
 
     /* ============ GRÁFICO ============ */
-    .chart-frame {
+    .chart-frame { margin-bottom: 1.5rem;
       border: 8px solid var(--wood);
       outline: 3px solid var(--gold);
       border-radius: 10px;
@@ -141,7 +148,7 @@
     .links a:hover { transform: translateY(-4px); border-color: var(--gold); color: var(--gold); }
     .links a span { font-size: 1.8rem; }
     .links small { font-weight: 400; opacity: .7; }
-    @media (min-width: 900px) { .links { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 900px) { .links { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); } }
 
     /* ============ COMO COMPRAR ============ */
     .how { background: var(--bg-alt); border-top: 3px solid var(--wood); border-bottom: 3px solid var(--wood); }
@@ -206,11 +213,12 @@
       <a href="#topo"><img src="logo.png" alt="Logotipo Yoshi_Cat"></a>
       <nav>
         <ul>
-          <li><a href="#sobre">Sobre</a></li>
-          <li><a href="#como-comprar">Como Comprar</a></li>
-          <li><a href="#grafico">Gráfico</a></li>
+          <li><a href="#sobre" data-i18n="nav_about">Sobre</a></li>
+          <li><a href="#como-comprar" data-i18n="nav_how">Como Comprar</a></li>
+          <li><a href="#grafico" data-i18n="nav_chart">Gráfico</a></li>
         </ul>
       </nav>
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Language / Idioma">EN</button>
     </div>
   </header>
 
@@ -220,30 +228,24 @@
       <div class="container">
         <div class="hero-text">
           <h1>YOSHI_CAT</h1>
-          <p class="sub">O Gatuno da Quinta de Moscatel de Setúbal</p>
-          <p>
-            Xerife de bigode farto e olhar de aço, o Yoshi_Cat é o verdadeiro dono da quinta
-            e anda a pôr ordem na vinha. Junta-te ao bando, apanha o $YOSHI e ajuda a levar
-            os fugitivos à justiça.
-          </p>
-          <a class="btn" href="https://app.uniswap.org/explore/pools/worldchain/0x831ef49113e5ab1e6d1cd9bbf217370805f632025563f636a445290438bb9010?utm_source=share-pool&utm_medium=mobile"
-             target="_blank" rel="noopener noreferrer">COMPRAR $YOSHI</a>
-          <a class="btn btn-alt" href="https://worldcoin.org/mini-app?app_id=app_0d4b759921490adc1f2bd569fda9b53a&app_mode=mini-app"
-             target="_blank" rel="noopener noreferrer">🌍 ABRIR MINI-APP</a>
+          <p class="sub" data-i18n="subtitle">O Gatuno da Quinta de Moscatel de Setúbal</p>
+          <p data-i18n="blurb">Xerife de bigode farto e olhar de aço, o Yoshi_Cat é o verdadeiro dono da quinta e anda a pôr ordem na vinha. Junta-te ao bando, apanha o $YOSHI e ajuda a levar os fugitivos à justiça.</p>
+          <a class="btn" href="https://app.uniswap.org/explore/pools/worldchain/0x831ef49113e5ab1e6d1cd9bbf217370805f632025563f636a445290438bb9010?utm_source=share-pool&utm_medium=mobile" target="_blank" rel="noopener noreferrer" data-i18n="buy">COMPRAR $YOSHI</a>
+          <a class="btn btn-alt" href="https://worldcoin.org/mini-app?app_id=app_0d4b759921490adc1f2bd569fda9b53a&app_mode=mini-app" target="_blank" rel="noopener noreferrer" data-i18n="miniapp">🌍 ABRIR MINI-APP</a>
 
           <!-- Caixa do contrato -->
           <div>
             <div class="contract">
-              <span class="label">Contrato</span>
+              <span class="label" data-i18n="contract">Contrato</span>
               <code title="0x3BB782303D1DD8753C603EA3887524a80Ded707E">0x3BB...707E</code>
-              <button class="copy-btn" id="copyBtn" type="button">Copiar</button>
+              <button class="copy-btn" id="copyBtn" type="button" data-i18n="copy">Copiar</button>
             </div>
           </div>
         </div>
 
         <div class="hero-img">
-          <img src="aponta_dedo.png" alt="Yoshi_Cat a apontar o dedo">
-          <a class="btn book-btn" href="https://quinta-yoshicat.github.io/livro-da-quinta/" target="_blank" rel="noopener noreferrer">📖 O LIVRO DA QUINTA</a>
+          <img src="aponta_dedo.png" alt="Yoshi_Cat">
+          <a class="btn book-btn" href="https://quinta-yoshicat.github.io/livro-da-quinta/" target="_blank" rel="noopener noreferrer" data-i18n="book">📖 O LIVRO DA QUINTA</a>
         </div>
       </div>
     </section>
@@ -251,30 +253,31 @@
     <!-- ============ GRÁFICO ============ -->
     <section id="grafico">
       <div class="container">
-        <h2 class="section-title">A Recompensa está a Crescer</h2>
+        <h2 class="section-title" data-i18n="chart_title">A Recompensa está a Crescer</h2>
         <div class="chart-frame">
-          <iframe
-            src="https://www.defined.fi/token/worldchain/0x3bb782303d1dd8753c603ea3887524a80ded707e"
-            title="Gráfico $YOSHI – Defined.fi"
-            loading="lazy"
-            allowfullscreen></iframe>
+          <iframe src="https://www.defined.fi/token/worldchain/0x3bb782303d1dd8753c603ea3887524a80ded707e" title="Gráfico $YOSHI" loading="lazy" allowfullscreen></iframe>
         </div>
-        <div class="info-card" style="margin-top:1.5rem">
-          <p class="info-label">Contrato do token ($YOSHI · World Chain)</p>
+        <div class="info-card">
+          <p class="info-label" data-i18n="card_label">Contrato do token ($YOSHI · World Chain)</p>
           <div class="contract full">
             <code>0x3BB782303D1DD8753C603EA3887524a80Ded707E</code>
-            <button class="copy-btn" type="button">Copiar</button>
+            <button class="copy-btn" type="button" data-i18n="copy">Copiar</button>
           </div>
 
           <div class="links">
             <a href="https://www.defined.fi/token/worldchain/0x3bb782303d1dd8753c603ea3887524a80ded707e" target="_blank" rel="noopener noreferrer">
-              <span>📈</span> Gráfico<small>Defined.fi</small></a>
+              <span>📈</span> <b data-i18n="l_chart">Gráfico</b><small>Defined.fi</small></a>
+            <a href="https://worldscan.org/token/0x3BB782303D1DD8753C603EA3887524a80Ded707E" target="_blank" rel="noopener noreferrer">
+              <span>🔎</span> <b data-i18n="l_explorer">Explorador</b><small>Worldscan</small></a>
+            <a href="https://worldchain-mainnet.explorer.alchemy.com/token/0x3BB782303D1DD8753C603EA3887524a80Ded707E?tab=holders" target="_blank" rel="noopener noreferrer">
+              <span>👥</span> <b data-i18n="l_holders">Holders</b><small>Explorer Alchemy</small></a>
+            
             <a href="https://worldscan.org/token/0x3BB782303D1DD8753C603EA3887524a80Ded707E" target="_blank" rel="noopener noreferrer">
               <span>🔎</span> Explorador<small>Worldscan</small></a>
             <a href="https://worldchain-mainnet.explorer.alchemy.com/token/0x3BB782303D1DD8753C603EA3887524a80Ded707E?tab=holders" target="_blank" rel="noopener noreferrer">
               <span>👥</span> Holders<small>Explorer Alchemy</small></a>
             <a href="https://app.uniswap.org/explore/pools/worldchain/0x831ef49113e5ab1e6d1cd9bbf217370805f632025563f636a445290438bb9010?utm_source=share-pool&utm_medium=mobile" target="_blank" rel="noopener noreferrer">
-              <span>🦄</span> Pool<small>Uniswap</small></a>
+              <span>🦄</span> <b data-i18n="l_uni">Pool</b><small>Uniswap</small></a>
           </div>
         </div>
       </div>
@@ -283,27 +286,27 @@
     <!-- ============ COMO COMPRAR ============ -->
     <section class="how" id="como-comprar">
       <div class="container">
-        <h2 class="section-title">Como Capturar o Yoshi</h2>
+        <h2 class="section-title" data-i18n="how_title">Como Capturar o Yoshi</h2>
         <div class="cards">
           <article class="card"><span class="num">1</span>
             <div class="icon">🦊</div>
-            <h3>Prepara a Carteira</h3>
-            <p>Instala a MetaMask ou Rabby.</p>
+            <h3 data-i18n="s1_t">Prepara a Carteira</h3>
+            <p data-i18n="s1_p">Instala a MetaMask ou Rabby.</p>
           </article>
           <article class="card"><span class="num">2</span>
             <div class="icon">⛽</div>
-            <h3>Adiciona a Rede</h3>
-            <p>Muda para a rede World Chain.</p>
+            <h3 data-i18n="s2_t">Adiciona a Rede</h3>
+            <p data-i18n="s2_p">Muda para a rede World Chain.</p>
           </article>
           <article class="card"><span class="num">3</span>
             <div class="icon">🔄</div>
-            <h3>Carrega o Ouro</h3>
-            <p>Adquire ETH na World Chain.</p>
+            <h3 data-i18n="s3_t">Carrega o Ouro</h3>
+            <p data-i18n="s3_p">Adquire ETH na World Chain.</p>
           </article>
           <article class="card"><span class="num">4</span>
             <div class="icon">🛡️</div>
-            <h3>Faz a Troca</h3>
-            <p>Usa o link da Uniswap e troca por $YOSHI.</p>
+            <h3 data-i18n="s4_t">Faz a Troca</h3>
+            <p data-i18n="s4_p">Usa o link da Uniswap e troca por $YOSHI.</p>
           </article>
         </div>
       </div>
@@ -313,28 +316,15 @@
     <section class="lore" id="lenda">
       <div class="container">
         <div class="lore-img">
-          <img src="cartaz.png" alt="Yoshi_Cat a pregar o cartaz de Procura-se na vinha">
+          <img src="cartaz.png" alt="Yoshi_Cat – A Lenda">
         </div>
         <div>
-          <h2>A Lenda</h2>
-          <p>
-            Dizem as más-línguas que o <strong>Yoshi_Cat</strong> nasceu entre as cepas de Moscatel,
-            em Setúbal, e que bebeu o primeiro leitinho ao pôr do sol. A quinta sempre foi dele,
-            com papéis, escritura e tudo (o gato comeu a escritura, mas isso são pormenores).
-          </p>
-          <p>
-            Até que dois porcos aldrabões, <strong>Fygmo &amp; Fygmo2</strong>, se armaram em donos
-            da propriedade e fugiram com as uvas todas. Desde então, o Yoshi anda foragido da
-            própria quinta, de chapéu de xerife e martelo na pata, a pregar cartazes de
-            “Procura-se” em cada poste da região.
-          </p>
-          <p>
-            A recompensa? Paga em <strong>$YOSHI</strong>, claro. Quem os apanhar leva ouro,
-            moscatel e o respeito eterno de um gato muito sério.
-          </p>
+          <h2 data-i18n="lore_title">A Lenda</h2>
+          <div data-i18n="lore"><p>Dizem as más-línguas que o <strong>Yoshi_Cat</strong> nasceu entre as cepas de Moscatel, em Setúbal, e que bebeu o primeiro leitinho ao pôr do sol. A quinta sempre foi dele, com papéis, escritura e tudo (o gato comeu a escritura, mas isso são pormenores).</p><p>Até que dois porcos aldrabões, <strong>Fygmo &amp; Fygmo2</strong>, se armaram em donos da propriedade e fugiram com as uvas todas. Desde então, o Yoshi anda foragido da própria quinta, de chapéu de xerife e martelo na pata, a pregar cartazes de “Procura-se” em cada poste da região.</p><p>A recompensa? Paga em <strong>$YOSHI</strong>, claro. Quem os apanhar leva ouro, moscatel e o respeito eterno de um gato muito sério.</p></div>
         </div>
       </div>
     </section>
+
   </main>
 
   <!-- ============ FOOTER ============ -->
@@ -346,15 +336,34 @@
         <a href="https://t.me/Yoshi_Cat_Quinta" target="_blank" rel="noopener noreferrer">Telegram (Perfil)</a>
         <a href="https://discord.gg/EUCR9fTBNT" target="_blank" rel="noopener noreferrer">Discord</a>
       </div>
-      <p class="disclaimer">
-        <strong>Aviso:</strong> Este token é apenas para fins de entretenimento. Não é aconselhamento
-        financeiro. Faz a tua própria pesquisa (DYOR).
-      </p>
-      <p class="copy">© 2026 Yoshi_Cat – Dono da Quinta de Produção de Moscatel de Setúbal</p>
+      <p class="disclaimer" data-i18n="disclaimer"><strong>Aviso:</strong> Este token é apenas para fins de entretenimento. Não é aconselhamento financeiro. Faz a tua própria pesquisa (DYOR).</p>
+      <p class="copy">© 2026 Yoshi_Cat – <span data-i18n="footer_note">Dono da Quinta de Produção de Moscatel de Setúbal</span></p>
     </div>
   </footer>
 
   <script>
+    // ============ IDIOMAS (PT / EN) ============
+    const I18N = {"pt": {"nav_about": "Sobre", "nav_how": "Como Comprar", "nav_chart": "Gráfico", "buy": "COMPRAR $YOSHI", "miniapp": "🌍 ABRIR MINI-APP", "book": "📖 O LIVRO DA QUINTA", "contract": "Contrato", "copy": "Copiar", "copied": "Copiado!", "card_label": "Contrato do token ($YOSHI · World Chain)", "l_chart": "Gráfico", "l_explorer": "Explorador", "l_holders": "Holders", "l_token": "Token", "l_pool": "Pool", "s1_t": "Prepara a Carteira", "s1_p": "Instala a MetaMask ou Rabby.", "s2_t": "Adiciona a Rede", "s2_p": "Muda para a rede World Chain.", "s3_t": "Carrega o Ouro", "s3_p": "Adquire ETH na World Chain.", "s4_t": "Faz a Troca", "s4_p": "Usa o link da Uniswap e troca por $YOSHI.", "lore_title": "A Lenda", "disclaimer": "<strong>Aviso:<\/strong> Este token é apenas para fins de entretenimento. Não é aconselhamento financeiro. Faz a tua própria pesquisa (DYOR).", "subtitle": "O Gatuno da Quinta de Moscatel de Setúbal", "blurb": "Xerife de bigode farto e olhar de aço, o Yoshi_Cat é o verdadeiro dono da quinta e anda a pôr ordem na vinha. Junta-te ao bando, apanha o $YOSHI e ajuda a levar os fugitivos à justiça.", "chart_title": "A Recompensa está a Crescer", "how_title": "Como Capturar o Yoshi", "lore": "<p>Dizem as más-línguas que o <strong>Yoshi_Cat<\/strong> nasceu entre as cepas de Moscatel, em Setúbal, e que bebeu o primeiro leitinho ao pôr do sol. A quinta sempre foi dele, com papéis, escritura e tudo (o gato comeu a escritura, mas isso são pormenores).<\/p><p>Até que dois porcos aldrabões, <strong>Fygmo &amp; Fygmo2<\/strong>, se armaram em donos da propriedade e fugiram com as uvas todas. Desde então, o Yoshi anda foragido da própria quinta, de chapéu de xerife e martelo na pata, a pregar cartazes de “Procura-se” em cada poste da região.<\/p><p>A recompensa? Paga em <strong>$YOSHI<\/strong>, claro. Quem os apanhar leva ouro, moscatel e o respeito eterno de um gato muito sério.<\/p>", "footer_note": "Dono da Quinta de Produção de Moscatel de Setúbal", "l_uni": "Pool"}, "en": {"nav_about": "About", "nav_how": "How to Buy", "nav_chart": "Chart", "buy": "BUY $YOSHI", "miniapp": "🌍 OPEN MINI-APP", "book": "📖 THE FARM BOOK", "contract": "Contract", "copy": "Copy", "copied": "Copied!", "card_label": "Token contract ($YOSHI · World Chain)", "l_chart": "Chart", "l_explorer": "Explorer", "l_holders": "Holders", "l_token": "Token", "l_pool": "Pool", "s1_t": "Set Up Your Wallet", "s1_p": "Install MetaMask or Rabby.", "s2_t": "Add the Network", "s2_p": "Switch to the World Chain network.", "s3_t": "Load Up on Gold", "s3_p": "Get ETH on World Chain.", "s4_t": "Make the Swap", "s4_p": "Use the Uniswap link and swap for $YOSHI.", "lore_title": "The Legend", "disclaimer": "<strong>Disclaimer:<\/strong> This token is for entertainment purposes only. It is not financial advice. Do your own research (DYOR).", "subtitle": "The Cat Burglar of the Moscatel Farm in Setúbal", "blurb": "A sheriff with a mighty moustache and a steely stare, Yoshi_Cat is the rightful owner of the farm and is putting the vineyard in order. Join the gang, grab $YOSHI and help bring the fugitives to justice.", "chart_title": "The Bounty Is Growing", "how_title": "How to Catch Yoshi", "lore": "<p>Rumour has it that <strong>Yoshi_Cat<\/strong> was born among the Moscatel vines in Setúbal and drank his first milk at sunset. The farm was always his, deeds and all (the cat ate the deeds, but those are minor details).<\/p><p>Then two crooked pigs, <strong>Fygmo &amp; Fygmo2<\/strong>, posed as owners of the property and ran off with all the grapes. Since then, Yoshi has been an outlaw on his own farm, sheriff hat on and hammer in paw, nailing “Wanted” posters on every post in the region.<\/p><p>The reward? Paid in <strong>$YOSHI<\/strong>, of course. Whoever catches them gets gold, moscatel and the eternal respect of a very serious cat.<\/p>", "footer_note": "Owner of the Moscatel de Setúbal Production Farm", "l_uni": "Pool"}};
+    let lang = 'pt';
+    lang = (navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en';  // idioma do browser
+    try { const saved = localStorage.getItem('lang'); if (saved === 'pt' || saved === 'en') lang = saved; } catch (e) {}
+    const langBtn = document.getElementById('langBtn');
+
+    function applyLang() {
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const v = I18N[lang][el.dataset.i18n];
+        if (v !== undefined) el.innerHTML = v;
+      });
+      langBtn.textContent = lang === 'pt' ? 'EN' : 'PT';
+    }
+    langBtn.addEventListener('click', () => {
+      lang = lang === 'pt' ? 'en' : 'pt';
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+      applyLang();
+    });
+    applyLang();
+
     // ============ COPIAR CONTRATO ============
     const CONTRACT = '0x3BB782303D1DD8753C603EA3887524a80Ded707E';
     document.querySelectorAll('.copy-btn').forEach((btn) => {
@@ -372,8 +381,8 @@
           document.execCommand('copy');
           ta.remove();
         }
-        btn.textContent = 'Copiado!';
-        setTimeout(() => (btn.textContent = 'Copiar'), 2000);
+        btn.textContent = I18N[lang].copied;
+        setTimeout(() => (btn.textContent = I18N[lang].copy), 2000);
       });
     });
   </script>

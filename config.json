@@ -1,0 +1,67 @@
+{
+  "name": "Yoshi_Cat",
+  "ticker": "$YOSHI",
+  "subtitle": {
+    "pt": "O Gatuno da Quinta de Moscatel de Setúbal",
+    "en": "The Cat Burglar of the Moscatel Farm in Setúbal"
+  },
+  "og_desc": "O Gatuno da Quinta de Moscatel de Setúbal. Captura o Yoshi na World Chain! · The Cat Burglar of the Moscatel Farm in Setúbal.",
+  "blurb": {
+    "pt": "Xerife de bigode farto e olhar de aço, o Yoshi_Cat é o verdadeiro dono da quinta e anda a pôr ordem na vinha. Junta-te ao bando, apanha o $YOSHI e ajuda a levar os fugitivos à justiça.",
+    "en": "A sheriff with a mighty moustache and a steely stare, Yoshi_Cat is the rightful owner of the farm and is putting the vineyard in order. Join the gang, grab $YOSHI and help bring the fugitives to justice."
+  },
+  "contract": "0x3BB782303D1DD8753C603EA3887524a80Ded707E",
+  "buy_url": "https://app.uniswap.org/explore/pools/worldchain/0x831ef49113e5ab1e6d1cd9bbf217370805f632025563f636a445290438bb9010?utm_source=share-pool&utm_medium=mobile",
+  "uniswap_url": "https://app.uniswap.org/explore/pools/worldchain/0x831ef49113e5ab1e6d1cd9bbf217370805f632025563f636a445290438bb9010?utm_source=share-pool&utm_medium=mobile",
+  "uniswap_label": "pool",
+  "chart_url": "https://www.defined.fi/token/worldchain/0x3bb782303d1dd8753c603ea3887524a80ded707e",
+  "chart_title": {
+    "pt": "A Recompensa está a Crescer",
+    "en": "The Bounty Is Growing"
+  },
+  "how_title": {
+    "pt": "Como Capturar o Yoshi",
+    "en": "How to Catch Yoshi"
+  },
+  "miniapp_url": "https://worldcoin.org/mini-app?app_id=app_0d4b759921490adc1f2bd569fda9b53a&app_mode=mini-app",
+  "book_url": "https://quinta-yoshicat.github.io/livro-da-quinta/",
+  "images": {
+    "logo": "logo.png",
+    "hero": "aponta_dedo.png",
+    "lore": "cartaz.png"
+  },
+  "lore": {
+    "pt": [
+      "Dizem as más-línguas que o <strong>Yoshi_Cat</strong> nasceu entre as cepas de Moscatel, em Setúbal, e que bebeu o primeiro leitinho ao pôr do sol. A quinta sempre foi dele, com papéis, escritura e tudo (o gato comeu a escritura, mas isso são pormenores).",
+      "Até que dois porcos aldrabões, <strong>Fygmo &amp; Fygmo2</strong>, se armaram em donos da propriedade e fugiram com as uvas todas. Desde então, o Yoshi anda foragido da própria quinta, de chapéu de xerife e martelo na pata, a pregar cartazes de “Procura-se” em cada poste da região.",
+      "A recompensa? Paga em <strong>$YOSHI</strong>, claro. Quem os apanhar leva ouro, moscatel e o respeito eterno de um gato muito sério."
+    ],
+    "en": [
+      "Rumour has it that <strong>Yoshi_Cat</strong> was born among the Moscatel vines in Setúbal and drank his first milk at sunset. The farm was always his, deeds and all (the cat ate the deeds, but those are minor details).",
+      "Then two crooked pigs, <strong>Fygmo &amp; Fygmo2</strong>, posed as owners of the property and ran off with all the grapes. Since then, Yoshi has been an outlaw on his own farm, sheriff hat on and hammer in paw, nailing “Wanted” posters on every post in the region.",
+      "The reward? Paid in <strong>$YOSHI</strong>, of course. Whoever catches them gets gold, moscatel and the eternal respect of a very serious cat."
+    ]
+  },
+  "footer_note": {
+    "pt": "Dono da Quinta de Produção de Moscatel de Setúbal",
+    "en": "Owner of the Moscatel de Setúbal Production Farm"
+  },
+  "socials": [
+    [
+      "X / Twitter",
+      "https://x.com/fygmocripto"
+    ],
+    [
+      "Telegram (Canal)",
+      "https://t.me/YoshiCatQuintaCanal"
+    ],
+    [
+      "Telegram (Perfil)",
+      "https://t.me/Yoshi_Cat_Quinta"
+    ],
+    [
+      "Discord",
+      "https://discord.gg/EUCR9fTBNT"
+    ]
+  ]
+}
