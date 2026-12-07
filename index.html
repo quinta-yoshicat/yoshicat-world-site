@@ -111,6 +111,12 @@
       box-shadow: 0 0 40px rgba(212,175,55,.25);
     }
 
+    .chain-tabs { display: flex; gap: .5rem; justify-content: flex-start; flex-wrap: wrap; margin: 1.2rem 0 .2rem; }
+    .chain-tabs:empty { display: none; }
+    #grafico .chain-tabs { justify-content: center; margin: 0 0 1.2rem; }
+    .chain-tabs button { background: transparent; color: var(--text); border: 2px solid var(--wood); border-radius: 20px; padding: .35rem 1rem; font-weight: 700; cursor: pointer; transition: all .2s; }
+    .chain-tabs button.active { background: var(--gold); color: #1a110a; border-color: var(--gold); }
+    .chain-tabs button:hover { border-color: var(--gold); }
     /* Caixa do contrato */
     .contract {
       margin-top: 1.5rem;
@@ -238,14 +244,16 @@
           <h1>YOSHI_CAT</h1>
           <p class="sub" data-i18n="subtitle">O Gatuno da Quinta de Moscatel de Setúbal</p>
           <p data-i18n="blurb">Xerife de bigode farto e olhar de aço, o Yoshi_Cat é o verdadeiro dono da quinta e anda a pôr ordem na vinha. Junta-te ao bando, apanha o $YOSHI e ajuda a levar os fugitivos à justiça.</p>
-          <a class="btn" href="https://app.uniswap.org/explore/pools/worldchain/0x831ef49113e5ab1e6d1cd9bbf217370805f632025563f636a445290438bb9010?utm_source=share-pool&utm_medium=mobile" target="_blank" rel="noopener noreferrer" data-i18n="buy">COMPRAR $YOSHI</a>
+          <a class="btn" id="buyBtn" href="https://app.uniswap.org/explore/pools/worldchain/0x831ef49113e5ab1e6d1cd9bbf217370805f632025563f636a445290438bb9010?utm_source=share-pool&utm_medium=mobile" target="_blank" rel="noopener noreferrer" data-i18n="buy">COMPRAR $YOSHI</a>
           <a class="btn btn-alt" href="https://worldcoin.org/mini-app?app_id=app_0d4b759921490adc1f2bd569fda9b53a&app_mode=mini-app" target="_blank" rel="noopener noreferrer" data-i18n="miniapp">🌍 ABRIR MINI-APP</a>
+
+          <div class="chain-tabs" data-tabs></div>
 
           <!-- Caixa do contrato -->
           <div>
             <div class="contract">
               <span class="label" data-i18n="contract">Contrato</span>
-              <code title="0x3BB782303D1DD8753C603EA3887524a80Ded707E">0x3BB...707E</code>
+              <code id="ctShort" title="0x3BB782303D1DD8753C603EA3887524a80Ded707E">0x3BB...707E</code>
               <button class="copy-btn" id="copyBtn" type="button" data-i18n="copy">Copiar</button>
             </div>
           </div>
@@ -262,28 +270,22 @@
     <section id="grafico">
       <div class="container">
         <h2 class="section-title" data-i18n="chart_title">A Recompensa está a Crescer</h2>
-        <div class="chart-frame">
-          <iframe src="https://www.defined.fi/token/worldchain/0x3bb782303d1dd8753c603ea3887524a80ded707e" title="Gráfico $YOSHI" loading="lazy" allowfullscreen></iframe>
+        <div class="chain-tabs" data-tabs></div>
+        <div class="chart-frame" id="chartWrap">
+          <iframe id="chartFrame" src="https://www.defined.fi/token/worldchain/0x3bb782303d1dd8753c603ea3887524a80ded707e" title="Gráfico $YOSHI" loading="lazy" allowfullscreen></iframe>
         </div>
         <div class="info-card">
           <p class="info-label" data-i18n="card_label">Contrato do token ($YOSHI · World Chain)</p>
           <div class="contract full">
-            <code>0x3BB782303D1DD8753C603EA3887524a80Ded707E</code>
+            <code id="ctFull">0x3BB782303D1DD8753C603EA3887524a80Ded707E</code>
             <button class="copy-btn" type="button" data-i18n="copy">Copiar</button>
           </div>
           <p class="warn" data-i18n="warn">⚠️ Confirma sempre o contrato antes de comprar. Copia-o só daqui ou dos links oficiais.</p>
 
-          <div class="links">
-            <a href="https://www.defined.fi/token/worldchain/0x3bb782303d1dd8753c603ea3887524a80ded707e" target="_blank" rel="noopener noreferrer">
-              <span>📈</span> <b data-i18n="l_chart">Gráfico</b><small>Defined.fi</small></a>
-            <a href="https://worldscan.org/token/0x3BB782303D1DD8753C603EA3887524a80Ded707E" target="_blank" rel="noopener noreferrer">
-              <span>🔎</span> <b data-i18n="l_explorer">Explorador</b><small>Worldscan</small></a>
-            <a href="https://worldchain-mainnet.explorer.alchemy.com/token/0x3BB782303D1DD8753C603EA3887524a80Ded707E?tab=holders" target="_blank" rel="noopener noreferrer">
-              <span>👥</span> <b data-i18n="l_holders">Holders</b><small>Explorer Alchemy</small></a>
-            
-            <a href="https://app.uniswap.org/explore/pools/worldchain/0x831ef49113e5ab1e6d1cd9bbf217370805f632025563f636a445290438bb9010?utm_source=share-pool&utm_medium=mobile" target="_blank" rel="noopener noreferrer">
-              <span>🦄</span> <b data-i18n="l_uni">Pool</b><small>Uniswap</small></a>
-          </div>
+          <div class="links" id="links"><a href="https://www.defined.fi/token/worldchain/0x3bb782303d1dd8753c603ea3887524a80ded707e" target="_blank" rel="noopener noreferrer"><span>📈</span> <b>Gráfico</b><small>Defined.fi</small></a>
+            <a href="https://worldscan.org/token/0x3BB782303D1DD8753C603EA3887524a80Ded707E" target="_blank" rel="noopener noreferrer"><span>🔎</span> <b>Explorador</b><small>Worldscan</small></a>
+            <a href="https://worldchain-mainnet.explorer.alchemy.com/token/0x3BB782303D1DD8753C603EA3887524a80Ded707E?tab=holders" target="_blank" rel="noopener noreferrer"><span>👥</span> <b>Holders</b><small>Explorer Alchemy</small></a>
+            <a href="https://app.uniswap.org/explore/pools/worldchain/0x831ef49113e5ab1e6d1cd9bbf217370805f632025563f636a445290438bb9010?utm_source=share-pool&utm_medium=mobile" target="_blank" rel="noopener noreferrer"><span>🦄</span> <b>Pool</b><small>Uniswap</small></a></div>
         </div>
       </div>
     </section>
@@ -348,7 +350,10 @@
 
   <script>
     // ============ IDIOMAS (PT / EN) ============
-    const I18N = {"pt": {"nav_about": "Sobre", "nav_how": "Como Comprar", "nav_chart": "Gráfico", "buy": "COMPRAR $YOSHI", "miniapp": "🌍 ABRIR MINI-APP", "book": "📖 O LIVRO DA QUINTA", "contract": "Contrato", "copy": "Copiar", "copied": "Copiado!", "card_label": "Contrato do token ($YOSHI · World Chain)", "warn": "⚠️ Confirma sempre o contrato antes de comprar. Copia-o só daqui ou dos links oficiais.", "l_chart": "Gráfico", "l_explorer": "Explorador", "l_holders": "Holders", "l_token": "Token", "l_pool": "Pool", "s1_t": "Prepara a Carteira", "s1_p": "Instala a MetaMask ou Rabby.", "s2_t": "Adiciona a Rede", "s2_p": "Muda para a rede World Chain.", "s3_t": "Carrega o Ouro", "s3_p": "Adquire ETH na World Chain.", "s4_t": "Faz a Troca", "s4_p": "Usa o link da Uniswap e troca por $YOSHI.", "lore_title": "A Lenda", "disclaimer": "<strong>Aviso:<\/strong> Este token é apenas para fins de entretenimento. Não é aconselhamento financeiro. Faz a tua própria pesquisa (DYOR).", "subtitle": "O Gatuno da Quinta de Moscatel de Setúbal", "blurb": "Xerife de bigode farto e olhar de aço, o Yoshi_Cat é o verdadeiro dono da quinta e anda a pôr ordem na vinha. Junta-te ao bando, apanha o $YOSHI e ajuda a levar os fugitivos à justiça.", "chart_title": "A Recompensa está a Crescer", "how_title": "Como Capturar o Yoshi", "lore": "<p>Dizem as más-línguas que o <strong>Yoshi_Cat<\/strong> nasceu entre as cepas de Moscatel, em Setúbal, e que bebeu o primeiro leitinho ao pôr do sol. A quinta sempre foi dele, com papéis, escritura e tudo (o gato comeu a escritura, mas isso são pormenores).<\/p><p>Até que dois porcos aldrabões, <strong>Fygmo &amp; Fygmo2<\/strong>, se armaram em donos da propriedade e fugiram com as uvas todas. Desde então, o Yoshi anda foragido da própria quinta, de chapéu de xerife e martelo na pata, a pregar cartazes de “Procura-se” em cada poste da região.<\/p><p>A recompensa? Paga em <strong>$YOSHI<\/strong>, claro. Quem os apanhar leva ouro, moscatel e o respeito eterno de um gato muito sério.<\/p>", "footer_note": "Dono da Quinta de Produção de Moscatel de Setúbal", "l_uni": "Pool"}, "en": {"nav_about": "About", "nav_how": "How to Buy", "nav_chart": "Chart", "buy": "BUY $YOSHI", "miniapp": "🌍 OPEN MINI-APP", "book": "📖 THE FARM BOOK", "contract": "Contract", "copy": "Copy", "copied": "Copied!", "card_label": "Token contract ($YOSHI · World Chain)", "warn": "⚠️ Always check the contract before buying. Copy it only from here or from the official links.", "l_chart": "Chart", "l_explorer": "Explorer", "l_holders": "Holders", "l_token": "Token", "l_pool": "Pool", "s1_t": "Set Up Your Wallet", "s1_p": "Install MetaMask or Rabby.", "s2_t": "Add the Network", "s2_p": "Switch to the World Chain network.", "s3_t": "Load Up on Gold", "s3_p": "Get ETH on World Chain.", "s4_t": "Make the Swap", "s4_p": "Use the Uniswap link and swap for $YOSHI.", "lore_title": "The Legend", "disclaimer": "<strong>Disclaimer:<\/strong> This token is for entertainment purposes only. It is not financial advice. Do your own research (DYOR).", "subtitle": "The Cat Burglar of the Moscatel Farm in Setúbal", "blurb": "A sheriff with a mighty moustache and a steely stare, Yoshi_Cat is the rightful owner of the farm and is putting the vineyard in order. Join the gang, grab $YOSHI and help bring the fugitives to justice.", "chart_title": "The Bounty Is Growing", "how_title": "How to Catch Yoshi", "lore": "<p>Rumour has it that <strong>Yoshi_Cat<\/strong> was born among the Moscatel vines in Setúbal and drank his first milk at sunset. The farm was always his, deeds and all (the cat ate the deeds, but those are minor details).<\/p><p>Then two crooked pigs, <strong>Fygmo &amp; Fygmo2<\/strong>, posed as owners of the property and ran off with all the grapes. Since then, Yoshi has been an outlaw on his own farm, sheriff hat on and hammer in paw, nailing “Wanted” posters on every post in the region.<\/p><p>The reward? Paid in <strong>$YOSHI<\/strong>, of course. Whoever catches them gets gold, moscatel and the eternal respect of a very serious cat.<\/p>", "footer_note": "Owner of the Moscatel de Setúbal Production Farm", "l_uni": "Pool"}};
+    const CHAINS = [{"key": "world", "label": "World Chain", "contract": "0x3BB782303D1DD8753C603EA3887524a80Ded707E", "short": "0x3BB...707E", "buy_url": "https://app.uniswap.org/explore/pools/worldchain/0x831ef49113e5ab1e6d1cd9bbf217370805f632025563f636a445290438bb9010?utm_source=share-pool&utm_medium=mobile", "chart_url": "https://www.defined.fi/token/worldchain/0x3bb782303d1dd8753c603ea3887524a80ded707e", "links": [{"icon": "📈", "key": "l_chart", "small": "Defined.fi", "url": "https://www.defined.fi/token/worldchain/0x3bb782303d1dd8753c603ea3887524a80ded707e"}, {"icon": "🔎", "key": "l_explorer", "small": "Worldscan", "url": "https://worldscan.org/token/0x3BB782303D1DD8753C603EA3887524a80Ded707E"}, {"icon": "👥", "key": "l_holders", "small": "Explorer Alchemy", "url": "https://worldchain-mainnet.explorer.alchemy.com/token/0x3BB782303D1DD8753C603EA3887524a80Ded707E?tab=holders"}, {"icon": "🦄", "key": "l_pool", "small": "Uniswap", "url": "https://app.uniswap.org/explore/pools/worldchain/0x831ef49113e5ab1e6d1cd9bbf217370805f632025563f636a445290438bb9010?utm_source=share-pool&utm_medium=mobile"}]}];
+    let chain = CHAINS[0];
+    let CONTRACT = chain.contract;
+    const I18N = {"pt": {"nav_about": "Sobre", "nav_how": "Como Comprar", "nav_chart": "Gráfico", "buy": "COMPRAR $YOSHI", "miniapp": "🌍 ABRIR MINI-APP", "book": "📖 O LIVRO DA QUINTA", "contract": "Contrato", "copy": "Copiar", "copied": "Copiado!", "card_label": "Contrato do token ($YOSHI · {c})", "warn": "⚠️ Confirma sempre o contrato antes de comprar. Copia-o só daqui ou dos links oficiais.", "l_chart": "Gráfico", "l_explorer": "Explorador", "l_holders": "Holders", "l_token": "Token", "l_pool": "Pool", "s1_t": "Prepara a Carteira", "s1_p": "Instala a MetaMask ou Rabby.", "s2_t": "Adiciona a Rede", "s2_p": "Muda para a rede {c}.", "s3_t": "Carrega o Ouro", "s3_p": "Adquire ETH na {c}.", "s4_t": "Faz a Troca", "s4_p": "Usa o link da Uniswap e troca por $YOSHI.", "lore_title": "A Lenda", "disclaimer": "<strong>Aviso:<\/strong> Este token é apenas para fins de entretenimento. Não é aconselhamento financeiro. Faz a tua própria pesquisa (DYOR).", "subtitle": "O Gatuno da Quinta de Moscatel de Setúbal", "blurb": "Xerife de bigode farto e olhar de aço, o Yoshi_Cat é o verdadeiro dono da quinta e anda a pôr ordem na vinha. Junta-te ao bando, apanha o $YOSHI e ajuda a levar os fugitivos à justiça.", "chart_title": "A Recompensa está a Crescer", "how_title": "Como Capturar o Yoshi", "lore": "<p>Dizem as más-línguas que o <strong>Yoshi_Cat<\/strong> nasceu entre as cepas de Moscatel, em Setúbal, e que bebeu o primeiro leitinho ao pôr do sol. A quinta sempre foi dele, com papéis, escritura e tudo (o gato comeu a escritura, mas isso são pormenores).<\/p><p>Até que dois porcos aldrabões, <strong>Fygmo &amp; Fygmo2<\/strong>, se armaram em donos da propriedade e fugiram com as uvas todas. Desde então, o Yoshi anda foragido da própria quinta, de chapéu de xerife e martelo na pata, a pregar cartazes de “Procura-se” em cada poste da região.<\/p><p>A recompensa? Paga em <strong>$YOSHI<\/strong>, claro. Quem os apanhar leva ouro, moscatel e o respeito eterno de um gato muito sério.<\/p>", "footer_note": "Dono da Quinta de Produção de Moscatel de Setúbal", "l_uni": "Pool"}, "en": {"nav_about": "About", "nav_how": "How to Buy", "nav_chart": "Chart", "buy": "BUY $YOSHI", "miniapp": "🌍 OPEN MINI-APP", "book": "📖 THE FARM BOOK", "contract": "Contract", "copy": "Copy", "copied": "Copied!", "card_label": "Token contract ($YOSHI · {c})", "warn": "⚠️ Always check the contract before buying. Copy it only from here or from the official links.", "l_chart": "Chart", "l_explorer": "Explorer", "l_holders": "Holders", "l_token": "Token", "l_pool": "Pool", "s1_t": "Set Up Your Wallet", "s1_p": "Install MetaMask or Rabby.", "s2_t": "Add the Network", "s2_p": "Switch to the {c} network.", "s3_t": "Load Up on Gold", "s3_p": "Get ETH on {c}.", "s4_t": "Make the Swap", "s4_p": "Use the Uniswap link and swap for $YOSHI.", "lore_title": "The Legend", "disclaimer": "<strong>Disclaimer:<\/strong> This token is for entertainment purposes only. It is not financial advice. Do your own research (DYOR).", "subtitle": "The Cat Burglar of the Moscatel Farm in Setúbal", "blurb": "A sheriff with a mighty moustache and a steely stare, Yoshi_Cat is the rightful owner of the farm and is putting the vineyard in order. Join the gang, grab $YOSHI and help bring the fugitives to justice.", "chart_title": "The Bounty Is Growing", "how_title": "How to Catch Yoshi", "lore": "<p>Rumour has it that <strong>Yoshi_Cat<\/strong> was born among the Moscatel vines in Setúbal and drank his first milk at sunset. The farm was always his, deeds and all (the cat ate the deeds, but those are minor details).<\/p><p>Then two crooked pigs, <strong>Fygmo &amp; Fygmo2<\/strong>, posed as owners of the property and ran off with all the grapes. Since then, Yoshi has been an outlaw on his own farm, sheriff hat on and hammer in paw, nailing “Wanted” posters on every post in the region.<\/p><p>The reward? Paid in <strong>$YOSHI<\/strong>, of course. Whoever catches them gets gold, moscatel and the eternal respect of a very serious cat.<\/p>", "footer_note": "Owner of the Moscatel de Setúbal Production Farm", "l_uni": "Pool"}};
     let lang = 'pt';
     lang = (navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en';  // idioma do browser
     try { const saved = localStorage.getItem('lang'); if (saved === 'pt' || saved === 'en') lang = saved; } catch (e) {}
@@ -358,19 +363,49 @@
       document.documentElement.lang = lang;
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const v = I18N[lang][el.dataset.i18n];
-        if (v !== undefined) el.innerHTML = v;
+        if (v !== undefined) el.innerHTML = v.replace(/\{c\}/g, chain.label);
       });
       langBtn.textContent = lang === 'pt' ? 'EN' : 'PT';
+      document.querySelectorAll('[data-i18n]').forEach((el) => { el.innerHTML = el.innerHTML.replace(/\{c\}/g, chain.label); });
+      renderChain();
     }
     langBtn.addEventListener('click', () => {
       lang = lang === 'pt' ? 'en' : 'pt';
       try { localStorage.setItem('lang', lang); } catch (e) {}
       applyLang();
     });
+
+    // ============ REDES (World Chain / Base ...) ============
+    function renderChain() {
+      document.getElementById('buyBtn').href = chain.buy_url;
+      document.getElementById('ctShort').textContent = chain.short;
+      document.getElementById('ctShort').title = chain.contract;
+      document.getElementById('ctFull').textContent = chain.contract;
+      CONTRACT = chain.contract;
+      const wrap = document.getElementById('chartWrap');
+      const frame = document.getElementById('chartFrame');
+      if (wrap) {
+        wrap.style.display = chain.chart_url ? '' : 'none';
+        if (chain.chart_url && frame.getAttribute('src') !== chain.chart_url) frame.setAttribute('src', chain.chart_url);
+      }
+      document.getElementById('links').innerHTML = chain.links.map((l) =>
+        `<a href="${l.url}" target="_blank" rel="noopener noreferrer"><span>${l.icon}</span> <b>${I18N[lang][l.key]}</b><small>${l.small}</small></a>`).join('');
+      document.querySelectorAll('[data-tabs]').forEach((box) => {
+        if (CHAINS.length < 2) { box.innerHTML = ''; return; }
+        box.innerHTML = '';
+        CHAINS.forEach((c) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.textContent = c.label;
+          if (c === chain) b.classList.add('active');
+          b.addEventListener('click', () => { chain = c; applyLang(); });
+          box.appendChild(b);
+        });
+      });
+    }
     applyLang();
 
     // ============ COPIAR CONTRATO ============
-    const CONTRACT = '0x3BB782303D1DD8753C603EA3887524a80Ded707E';
+
     document.querySelectorAll('.copy-btn').forEach((btn) => {
       btn.addEventListener('click', async () => {
         try {

@@ -26,7 +26,7 @@ UI = {
   "contract": ("Contrato", "Contract"),
   "copy": ("Copiar", "Copy"),
   "copied": ("Copiado!", "Copied!"),
-  "card_label": ("Contrato do token ({t} · World Chain)", "Token contract ({t} · World Chain)"),
+  "card_label": ("Contrato do token ({t} · {c})", "Token contract ({t} · {c})"),
   "warn": ("⚠️ Confirma sempre o contrato antes de comprar. Copia-o só daqui ou dos links oficiais.", "⚠️ Always check the contract before buying. Copy it only from here or from the official links."),
   "l_chart": ("Gráfico", "Chart"),
   "l_explorer": ("Explorador", "Explorer"),
@@ -36,9 +36,9 @@ UI = {
   "s1_t": ("Prepara a Carteira", "Set Up Your Wallet"),
   "s1_p": ("Instala a MetaMask ou Rabby.", "Install MetaMask or Rabby."),
   "s2_t": ("Adiciona a Rede", "Add the Network"),
-  "s2_p": ("Muda para a rede World Chain.", "Switch to the World Chain network."),
+  "s2_p": ("Muda para a rede {c}.", "Switch to the {c} network."),
   "s3_t": ("Carrega o Ouro", "Load Up on Gold"),
-  "s3_p": ("Adquire ETH na World Chain.", "Get ETH on World Chain."),
+  "s3_p": ("Adquire ETH na {c}.", "Get ETH on {c}."),
   "s4_t": ("Faz a Troca", "Make the Swap"),
   "s4_p": ("Usa o link da Uniswap e troca por {t}.", "Use the Uniswap link and swap for {t}."),
   "lore_title": ("A Lenda", "The Legend"),
@@ -63,23 +63,39 @@ add("lore", c["lore"]); add("footer_note", c["footer_note"])
 for lg in ("pt", "en"):
     tr[lg]["l_uni"] = tr[lg]["l_pool" if c["uniswap_label"] == "pool" else "l_token"]
 
-# ---------- Gráfico e links ----------
-explorer = f"https://worldscan.org/token/{contract}"
-holders = f"https://worldchain-mainnet.explorer.alchemy.com/token/{contract}?tab=holders"
-if c.get("chart_url"):
-    chart_block = f'''<div class="chart-frame">
-          <iframe src="{c['chart_url']}" title="Gráfico {tk}" loading="lazy" allowfullscreen></iframe>
+# ---------- Redes (chains) ----------
+# Sem "chains" no config: uma só rede (World Chain), com os campos antigos.
+chains_cfg = c.get("chains") or [{
+    "key": "world", "label": "World Chain", "contract": contract,
+    "buy_url": c["buy_url"], "uniswap_url": c["uniswap_url"], "uniswap_label": c["uniswap_label"],
+    "chart_url": c.get("chart_url", "")}]
+chains = []
+for ch in chains_cfg:
+    ct = ch["contract"]
+    links = []
+    if ch.get("chart_url"):
+        links.append({"icon": "📈", "key": "l_chart", "small": "Defined.fi", "url": ch["chart_url"]})
+    exp = ch.get("explorer_url") or f"https://worldscan.org/token/{ct}"
+    links.append({"icon": "🔎", "key": "l_explorer", "small": ch.get("explorer_name", "Worldscan" if ch.get("key", "world") == "world" else "Explorer"), "url": exp})
+    hold = ch.get("holders_url") or (f"https://worldchain-mainnet.explorer.alchemy.com/token/{ct}?tab=holders" if ch.get("key", "world") == "world" else "")
+    if hold:
+        links.append({"icon": "👥", "key": "l_holders", "small": "Explorer Alchemy" if ch.get("key", "world") == "world" else "Holders", "url": hold})
+    links.append({"icon": "🦄", "key": "l_pool" if ch["uniswap_label"] == "pool" else "l_token", "small": "Uniswap", "url": ch["uniswap_url"]})
+    chains.append({"key": ch.get("key", "world"), "label": ch["label"], "contract": ct,
+                   "short": ct[:5] + "..." + ct[-4:], "buy_url": ch["buy_url"], "chart_url": ch.get("chart_url", ""), "links": links})
+first = chains[0]
+contract = first["contract"]
+for lg in ("pt", "en"):
+    tr[lg]["l_uni"] = tr[lg]["l_pool" if chains_cfg[0]["uniswap_label"] == "pool" else "l_token"]
+# Renderização estática da 1.ª rede (o JavaScript troca ao escolher outra)
+chart_attr = f' src="{first["chart_url"]}"' if first["chart_url"] else ""
+chart_hide = "" if first["chart_url"] else ' style="display:none"'
+chart_block = f'''<div class="chart-frame" id="chartWrap"{chart_hide}>
+          <iframe id="chartFrame"{chart_attr} title="Gráfico {tk}" loading="lazy" allowfullscreen></iframe>
         </div>'''
-    chart_card = f'''<a href="{c['chart_url']}" target="_blank" rel="noopener noreferrer">
-              <span>📈</span> <b data-i18n="l_chart">{tr['pt']['l_chart']}</b><small>Defined.fi</small></a>
-            '''
-else:
-    chart_block, chart_card = "", ""
-chart_link = chart_card + f'''<a href="{explorer}" target="_blank" rel="noopener noreferrer">
-              <span>🔎</span> <b data-i18n="l_explorer">{tr['pt']['l_explorer']}</b><small>Worldscan</small></a>
-            <a href="{holders}" target="_blank" rel="noopener noreferrer">
-              <span>👥</span> <b data-i18n="l_holders">{tr['pt']['l_holders']}</b><small>Explorer Alchemy</small></a>
-            '''
+links_html = "\n            ".join(
+    f'<a href="{l["url"]}" target="_blank" rel="noopener noreferrer"><span>{l["icon"]}</span> <b>{tr["pt"][l["key"]]}</b><small>{l["small"]}</small></a>'
+    for l in first["links"])
 
 # ---------- Secção "Sobre" opcional (ex.: Wikipedia) ----------
 about_block = ""
@@ -110,19 +126,20 @@ if c.get("about"):
 values = {
     "NAME": c["name"], "NAME_UPPER": c["name"].upper(), "TICKER": tk,
     "SUBTITLE": c["subtitle"]["pt"], "OG_DESC": c["og_desc"],
-    "CONTRACT": contract, "CONTRACT_SHORT": contract[:5] + "..." + contract[-4:],
+    "CONTRACT": contract, "CONTRACT_SHORT": first["short"],
     "SITE_URL": c.get("site_url", ""),
-    "BUY_URL": c["buy_url"], "UNISWAP_URL": c["uniswap_url"],
+    "BUY_URL": first["buy_url"],
     "MINIAPP_URL": c["miniapp_url"], "BOOK_URL": c["book_url"],
     "IMG_LOGO": c["images"]["logo"], "IMG_HERO": c["images"]["hero"], "IMG_LORE": c["images"]["lore"],
-    "CHART_BLOCK": chart_block, "CHART_LINK": chart_link, "ABOUT_BLOCK": about_block,
+    "CHART_BLOCK": chart_block, "LINKS": links_html, "ABOUT_BLOCK": about_block,
+    "CHAINS_JSON": json.dumps(chains, ensure_ascii=False).replace("</", "<\\/"),
     "SOCIALS": "\n        ".join(
         f'<a href="{u}" target="_blank" rel="noopener noreferrer">{n}</a>' for n, u in c["socials"]),
     "I18N_JSON": json.dumps(tr, ensure_ascii=False).replace("</", "<\\/"),
 }
 # {{I:chave}} -> data-i18n="chave" ; {{T:chave}} -> texto em português (idioma por defeito)
 html = re.sub(r"\{\{I:(\w+)\}\}", r'data-i18n="\1"', html)
-html = re.sub(r"\{\{T:(\w+)\}\}", lambda m: tr["pt"][m.group(1)], html)
+html = re.sub(r"\{\{T:(\w+)\}\}", lambda m: tr["pt"][m.group(1)].replace("{c}", first["label"]), html)
 for k, v in values.items():
     html = html.replace("{{" + k + "}}", v)
 
