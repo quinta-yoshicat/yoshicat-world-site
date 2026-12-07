@@ -8,6 +8,7 @@ Landing page single-page do memecoin **$YOSHI** na rede **World Chain**.
 - **Gráfico (Defined.fi):** https://www.defined.fi/token/worldchain/0x3bb782303d1dd8753c603ea3887524a80ded707e
 - **Explorador (Worldscan):** https://worldscan.org/token/0x3BB782303D1DD8753C603EA3887524a80Ded707E
 - **Holders (Explorer Alchemy):** https://worldchain-mainnet.explorer.alchemy.com/token/0x3BB782303D1DD8753C603EA3887524a80Ded707E?tab=holders
+- **Livro da Quinta:** https://quinta-yoshicat.github.io/livro-da-quinta/
 - **Mini-app World:** https://worldcoin.org/mini-app?app_id=app_0d4b759921490adc1f2bd569fda9b53a&app_mode=mini-app
 - **X / Twitter:** https://x.com/fygmocripto
 - **Telegram (Canal):** https://t.me/YoshiCatQuintaCanal
