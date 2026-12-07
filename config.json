@@ -5,7 +5,7 @@
     "pt": "O Gatuno da Quinta de Moscatel de Setúbal",
     "en": "The Cat Burglar of the Moscatel Farm in Setúbal"
   },
-  "og_desc": "O Gatuno da Quinta de Moscatel de Setúbal. Captura o Yoshi na World Chain e na Base! · The Cat Burglar of the Moscatel Farm in Setúbal.",
+  "og_desc": "O Gatuno da Quinta de Moscatel de Setúbal. Captura o Yoshi na World Chain, na Base e na Robinhood Chain! · The Cat Burglar of the Moscatel Farm in Setúbal.",
   "blurb": {
     "pt": "Xerife de bigode farto e olhar de aço, o Yoshi_Cat é o verdadeiro dono da quinta e anda a pôr ordem na vinha. Junta-te ao bando, apanha o $YOSHI e ajuda a levar os fugitivos à justiça.",
     "en": "A sheriff with a mighty moustache and a steely stare, Yoshi_Cat is the rightful owner of the farm and is putting the vineyard in order. Join the gang, grab $YOSHI and help bring the fugitives to justice."
@@ -85,6 +85,18 @@
       "chart_url": "https://un.defined.fi/base/0xb36f10b9a12e7eb074bc24a49d922c92b5c3c5dd?quoteToken=token0&cache=2a829",
       "explorer_url": "https://basescan.org/token/0x028fE268BBD6b4F2d5e028a0708FC9023D2cd139",
       "explorer_name": "Basescan"
+    },
+    {
+      "key": "robinhood",
+      "label": "Robinhood Chain",
+      "dex": "Noxa",
+      "contract": "0xaf445fd0e3ed522bc1ce1bd7e73fd4802012886b",
+      "buy_url": "https://noxa.io/robinhood/token/0xaf445fd0e3ed522bc1ce1bd7e73fd4802012886b",
+      "info_url": "https://noxa.io/robinhood/token/0xaf445fd0e3ed522bc1ce1bd7e73fd4802012886b",
+      "info_name": "Noxa",
+      "chart_url": "",
+      "explorer_url": "https://robinhoodchain.blockscout.com/address/0xaf445fd0e3ed522bc1ce1bd7e73fd4802012886b",
+      "explorer_name": "Blockscout"
     }
   ]
 }

@@ -28,6 +28,7 @@ UI = {
   "copied": ("Copiado!", "Copied!"),
   "card_label": ("Contrato do token ({t} · {c})", "Token contract ({t} · {c})"),
   "warn": ("⚠️ Confirma sempre o contrato antes de comprar. Copia-o só daqui ou dos links oficiais.", "⚠️ Always check the contract before buying. Copy it only from here or from the official links."),
+  "l_info": ("Gráfico / Swap", "Chart / Swap"),
   "l_chart": ("Gráfico", "Chart"),
   "l_explorer": ("Explorador", "Explorer"),
   "l_holders": ("Holders", "Holders"),
@@ -40,7 +41,7 @@ UI = {
   "s3_t": ("Carrega o Ouro", "Load Up on Gold"),
   "s3_p": ("Adquire ETH na {c}.", "Get ETH on {c}."),
   "s4_t": ("Faz a Troca", "Make the Swap"),
-  "s4_p": ("Usa o link da Uniswap e troca por {t}.", "Use the Uniswap link and swap for {t}."),
+  "s4_p": ("Usa o link da {d} e troca por {t}.", "Use the {d} link and swap for {t}."),
   "lore_title": ("A Lenda", "The Legend"),
   "disclaimer": (
     "<strong>Aviso:</strong> Este token é apenas para fins de entretenimento. Não é aconselhamento financeiro. Faz a tua própria pesquisa (DYOR).",
@@ -80,9 +81,12 @@ for ch in chains_cfg:
     hold = ch.get("holders_url") or (f"https://worldchain-mainnet.explorer.alchemy.com/token/{ct}?tab=holders" if ch.get("key", "world") == "world" else "")
     if hold:
         links.append({"icon": "👥", "key": "l_holders", "small": "Explorer Alchemy" if ch.get("key", "world") == "world" else "Holders", "url": hold})
-    links.append({"icon": "🦄", "key": "l_pool" if ch["uniswap_label"] == "pool" else "l_token", "small": "Uniswap", "url": ch["uniswap_url"]})
+    if ch.get("info_url"):
+        links.append({"icon": "📈", "key": "l_info", "small": ch.get("info_name", "Noxa"), "url": ch["info_url"]})
+    if ch.get("uniswap_url"):
+        links.append({"icon": "🦄", "key": "l_pool" if ch.get("uniswap_label") == "pool" else "l_token", "small": "Uniswap", "url": ch["uniswap_url"]})
     chains.append({"key": ch.get("key", "world"), "label": ch["label"], "contract": ct,
-                   "short": ct[:5] + "..." + ct[-4:], "buy_url": ch["buy_url"], "chart_url": ch.get("chart_url", ""), "links": links})
+                   "short": ct[:5] + "..." + ct[-4:], "dex": ch.get("dex", "Uniswap"), "buy_url": ch["buy_url"], "chart_url": ch.get("chart_url", ""), "links": links})
 first = chains[0]
 contract = first["contract"]
 for lg in ("pt", "en"):
@@ -139,7 +143,7 @@ values = {
 }
 # {{I:chave}} -> data-i18n="chave" ; {{T:chave}} -> texto em português (idioma por defeito)
 html = re.sub(r"\{\{I:(\w+)\}\}", r'data-i18n="\1"', html)
-html = re.sub(r"\{\{T:(\w+)\}\}", lambda m: tr["pt"][m.group(1)].replace("{c}", first["label"]), html)
+html = re.sub(r"\{\{T:(\w+)\}\}", lambda m: tr["pt"][m.group(1)].replace("{c}", first["label"]).replace("{d}", first["dex"]), html)
 for k, v in values.items():
     html = html.replace("{{" + k + "}}", v)
 
