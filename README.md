@@ -4,6 +4,10 @@ Landing page single-page do memecoin **$YOSHI** na rede **World Chain**.
 
 ## Links (World Chain)
 - **Contrato:** `0x3BB782303D1DD8753C603EA3887524a80Ded707E`
+- **Contrato (Base):** `0x028fE268BBD6b4F2d5e028a0708FC9023D2cd139`
+- **Uniswap Base (pool):** https://app.uniswap.org/explore/pools/base/0xcc5c4f1f172e7700bb0f1e7ffcc85a0c561035c161f60f6472fe19826841c7fb
+- **Gráfico Base (Defined.fi):** https://un.defined.fi/base/0xb36f10b9a12e7eb074bc24a49d922c92b5c3c5dd?quoteToken=token0&cache=2a829
+- **Explorador Base (Basescan):** https://basescan.org/token/0x028fE268BBD6b4F2d5e028a0708FC9023D2cd139
 - **Uniswap (pool):** https://app.uniswap.org/explore/pools/worldchain/0x831ef49113e5ab1e6d1cd9bbf217370805f632025563f636a445290438bb9010
 - **Gráfico (Defined.fi):** https://www.defined.fi/token/worldchain/0x3bb782303d1dd8753c603ea3887524a80ded707e
 - **Explorador (Worldscan):** https://worldscan.org/token/0x3BB782303D1DD8753C603EA3887524a80Ded707E
