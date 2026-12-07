@@ -92,14 +92,17 @@ if c.get("about"):
         for lg in ("pt", "en"):
             tr[lg][f"about_l{i}"] = l["label"][lg]
         links += f'<a href="{l["url"]}" target="_blank" rel="noopener noreferrer" data-i18n="about_l{i}">{l["label"]["pt"]}</a>\n          '
+    about_img = f'<div class="about-img"><img src="{c["images"]["about"]}" alt="{c["name"]}" loading="lazy"></div>\n        ' if c["images"].get("about") else ""
     about_block = f'''
     <!-- ============ SOBRE (opcional) ============ -->
     <section class="about" id="vinho">
-      <div class="container">
-        <h2 class="section-title" data-i18n="about_title">{tr['pt']['about_title']}</h2>
-        <div class="about-text" data-i18n="about_text">{tr['pt']['about_text']}</div>
-        <div class="about-links">
-          {links}</div>
+      <div class="container about-grid">
+        {about_img}<div class="about-body">
+          <h2 class="section-title" data-i18n="about_title">{tr['pt']['about_title']}</h2>
+          <div class="about-text" data-i18n="about_text">{tr['pt']['about_text']}</div>
+          <div class="about-links">
+            {links}</div>
+        </div>
       </div>
     </section>'''
 

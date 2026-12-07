@@ -65,6 +65,9 @@
     .lang-btn { background: transparent; color: var(--gold); border: 2px solid var(--gold); border-radius: 6px; padding: .3rem .7rem; font-weight: 700; cursor: pointer; transition: background .2s, color .2s; }
     .lang-btn:hover { background: var(--gold); color: #1a110a; }
     .about { background: var(--bg-alt); border-top: 3px solid var(--wood); }
+    .about-grid { display: grid; gap: 2rem; align-items: center; }
+    .about-img img { margin: 0 auto; border: 6px solid var(--wood); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.6); max-height: 520px; width: auto; max-width: 100%; }
+    @media (min-width: 900px) { .about-grid { grid-template-columns: 1fr 1fr; gap: 3rem; } .about .section-title, .about .about-text { text-align: left; } .about .about-links { justify-content: flex-start; } }
     .about .about-text { max-width: 800px; margin: 0 auto 1.5rem; text-align: center; }
     .about .about-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
     .about .about-links a { padding: .6rem 1.2rem; border: 2px solid var(--gold); border-radius: 6px; font-weight: 700; transition: background .2s, color .2s; }
@@ -199,6 +202,8 @@
       .cards { grid-template-columns: repeat(4, 1fr); }
       .chart-frame iframe { height: 520px; }
     }
+    @media (min-width: 900px) { .about .about-body .section-title, .about .about-body .about-text { text-align: left; margin-left: 0; } .about .about-body .about-links { justify-content: flex-start; } }
+    .about .about-text p { margin-bottom: .8rem; }
     @media (max-width: 480px) {
       .nav { justify-content: center; }
       .btn { width: 100%; text-align: center; }
