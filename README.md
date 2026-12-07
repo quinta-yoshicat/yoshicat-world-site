@@ -7,7 +7,10 @@ Landing page single-page do memecoin **$YOSHI** na rede **World Chain**.
 - **Uniswap (pool):** https://app.uniswap.org/explore/pools/worldchain/0x831ef49113e5ab1e6d1cd9bbf217370805f632025563f636a445290438bb9010
 - **Gráfico (Defined.fi):** https://www.defined.fi/token/worldchain/0x3bb782303d1dd8753c603ea3887524a80ded707e
 - **Mini-app World:** https://worldcoin.org/mini-app?app_id=app_0d4b759921490adc1f2bd569fda9b53a&app_mode=mini-app
-- **Redes sociais:** (a preencher)
+- **X / Twitter:** https://x.com/fygmocripto
+- **Telegram (Canal):** https://t.me/YoshiCatQuintaCanal
+- **Telegram (Perfil):** https://t.me/Yoshi_Cat_Quinta
+- **Discord:** https://discord.gg/EUCR9fTBNT
 
 ## Ficheiros
 - `index.html` – página completa (HTML + CSS + JS)
