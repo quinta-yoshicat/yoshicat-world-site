@@ -10,7 +10,9 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{TICKER}} – {{NAME}}">
   <meta property="og:description" content="{{OG_DESC}}">
-  <meta property="og:image" content="{{IMG_HERO}}">
+  <meta property="og:url" content="{{SITE_URL}}">
+  <meta property="og:image" content="{{SITE_URL}}{{IMG_HERO}}">
+  <meta name="twitter:image" content="{{SITE_URL}}{{IMG_HERO}}">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="{{IMG_LOGO}}">
@@ -146,6 +148,7 @@
     .info-label { text-transform: uppercase; letter-spacing: 1px; font-size: .8rem; opacity: .8; margin-bottom: .6rem; }
     .contract.full { justify-content: center; max-width: 100%; margin-top: 0; }
     .contract.full code { word-break: break-all; font-size: .9rem; }
+    .warn { margin-top: .9rem; font-size: .85rem; color: #f0cd55; opacity: .9; }
     .links { display: grid; grid-template-columns: repeat(2, 1fr); gap: .9rem; margin-top: 1.5rem; }
     .links a { display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: 1rem .5rem; border: 2px solid var(--wood); border-radius: 10px; background: #1a110a; font-weight: 700; transition: transform .2s, border-color .2s; }
     .links a:hover { transform: translateY(-4px); border-color: var(--gold); color: var(--gold); }
@@ -266,6 +269,7 @@
             <code>{{CONTRACT}}</code>
             <button class="copy-btn" type="button" {{I:copy}}>{{T:copy}}</button>
           </div>
+          <p class="warn" {{I:warn}}>{{T:warn}}</p>
 
           <div class="links">
             {{CHART_LINK}}
