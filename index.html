@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$YOSHI – Yoshi_Cat | O Gatuno da Quinta de Moscatel de Setúbal</title>
+  <meta name="claude:search" content="Landing page single-page para o memecoin $YOSHI (Yoshi_Cat) com estética western rústica: gato xerife, botão de compra, contrato copiável, gráfico incorporado, passos de compra e lenda. Fundo escuro, madeira, couro e dourado.">
+  <meta name="description" content="Yoshi_Cat ($YOSHI): o gatuno da Quinta de Moscatel de Setúbal. Memecoin na World Chain.">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="$YOSHI – Yoshi_Cat">
+  <meta property="og:description" content="O Gatuno da Quinta de Moscatel de Setúbal. Captura o Yoshi na World Chain!">
+  <meta property="og:image" content="aponta_dedo.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Rye&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============ VARIÁVEIS & BASE ============ */
+    :root {
+      --bg: #1a110a;
+      --bg-alt: #2a1a0f;
+      --text: #f4e4c1;
+      --red: #8b0000;
+      --gold: #d4af37;
+      --wood: #5a3a1f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Lato', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { font-family: 'Rye', serif; font-weight: 400; color: var(--gold); line-height: 1.15; }
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
+    section { padding: 3.5rem 0; }
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.7rem, 6vw, 2.8rem);
+      margin-bottom: 2rem;
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    /* ============ HEADER ============ */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(26, 17, 10, .95);
+      border-bottom: 3px solid var(--gold);
+      backdrop-filter: blur(6px);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem 0; flex-wrap: wrap; }
+    .nav img { height: 56px; width: auto; border-radius: 6px; }
+    .nav ul { display: flex; gap: 1.1rem; list-style: none; }
+    .nav a { font-weight: 700; text-transform: uppercase; font-size: .85rem; letter-spacing: 1px; transition: color .2s; }
+    .nav a:hover { color: var(--gold); }
+
+    /* ============ BOTÕES ============ */
+    .btn {
+      display: inline-block;
+      background: var(--red);
+      color: var(--text);
+      font-family: 'Rye', serif;
+      font-size: 1.2rem;
+      padding: .9rem 2rem;
+      border: 3px solid var(--gold);
+      border-radius: 8px;
+      box-shadow: 0 5px 0 #4a0000, 0 8px 18px rgba(0,0,0,.5);
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s, background .2s, color .2s;
+    }
+    .btn:hover { background: var(--gold); color: #1a110a; transform: translateY(-3px); box-shadow: 0 8px 0 #7a5f10, 0 12px 22px rgba(0,0,0,.6); }
+    .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #4a0000; }
+
+    .btn-alt { background: transparent; color: var(--gold); font-size: 1rem; margin-left: .5rem; box-shadow: none; }
+    @media (max-width: 480px) { .btn-alt { margin: .8rem 0 0; } }
+
+    /* ============ HERO ============ */
+    .hero {
+      background: radial-gradient(circle at 70% 30%, #3a2413 0%, var(--bg) 65%);
+    }
+    .hero .container { display: grid; gap: 2rem; align-items: center; }
+    .hero h1 { font-size: clamp(2.6rem, 12vw, 5rem); text-shadow: 3px 3px 0 #000; }
+    .hero .sub { font-family: 'Rye', serif; color: var(--text); font-size: clamp(1rem, 4vw, 1.4rem); margin: .6rem 0 1rem; }
+    .hero p { margin-bottom: 1.5rem; max-width: 520px; }
+    .hero-img img {
+      margin: 0 auto; width: 100%; max-width: 480px;
+      border: 4px solid var(--wood); border-radius: 14px;
+      box-shadow: 0 0 40px rgba(212,175,55,.25);
+    }
+
+    /* Caixa do contrato */
+    .contract {
+      margin-top: 1.5rem;
+      display: inline-flex; align-items: center; gap: .75rem; flex-wrap: wrap;
+      background: #0e0905;
+      border: 2px dashed var(--gold);
+      border-radius: 8px;
+      padding: .6rem .9rem;
+    }
+    .contract .label { font-size: .75rem; text-transform: uppercase; letter-spacing: 1px; opacity: .7; }
+    .contract code { font-family: monospace; font-size: 1.05rem; color: var(--gold); }
+    .copy-btn {
+      background: var(--gold); color: #1a110a; border: none; border-radius: 5px;
+      font-family: 'Lato', sans-serif; font-weight: 700; padding: .4rem .9rem; cursor: pointer;
+      transition: background .2s, transform .1s;
+    }
+    .copy-btn:hover { background: #f0cd55; }
+    .copy-btn:active { transform: scale(.95); }
+
+    /* ============ GRÁFICO ============ */
+    .chart-frame {
+      border: 8px solid var(--wood);
+      outline: 3px solid var(--gold);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 10px 30px rgba(0,0,0,.6);
+    }
+    .chart-frame iframe { display: block; width: 100%; height: 480px; border: 0; }
+    .chart-note { text-align: center; margin-top: 1rem; font-size: .9rem; opacity: .85; }
+    .chart-note a { color: var(--gold); text-decoration: underline; }
+
+    /* ============ COMO COMPRAR ============ */
+    .how { background: var(--bg-alt); border-top: 3px solid var(--wood); border-bottom: 3px solid var(--wood); }
+    .cards { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+    .card {
+      background: linear-gradient(160deg, #3b2412, #24150b);
+      border: 2px solid var(--wood);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      position: relative;
+      transition: transform .2s, border-color .2s;
+    }
+    .card:hover { transform: translateY(-6px); border-color: var(--gold); }
+    .card .num {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: var(--red); color: var(--text); border: 2px solid var(--gold);
+      width: 30px; height: 30px; border-radius: 50%; line-height: 26px; font-weight: 700;
+    }
+    .card .icon { font-size: 2.6rem; margin-bottom: .5rem; }
+    .card h3 { font-size: 1.2rem; margin-bottom: .5rem; }
+
+    /* ============ LENDA ============ */
+    .lore .container { display: grid; gap: 2rem; align-items: center; }
+    .lore-img img { border: 6px solid var(--wood); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.6); margin: 0 auto; }
+    .lore h2 { font-size: clamp(1.7rem, 6vw, 2.6rem); margin-bottom: 1rem; }
+    .lore p { margin-bottom: 1rem; }
+    .lore strong { color: var(--gold); }
+
+    /* ============ FOOTER ============ */
+    footer { background: #0e0905; border-top: 3px solid var(--gold); padding: 2.5rem 0 1.5rem; text-align: center; }
+    .socials { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .socials a {
+      padding: .5rem 1.2rem; border: 2px solid var(--gold); border-radius: 6px;
+      font-weight: 700; transition: background .2s, color .2s;
+    }
+    .socials a:hover { background: var(--gold); color: #1a110a; }
+    .disclaimer { max-width: 700px; margin: 0 auto 1rem; font-size: .85rem; opacity: .75; border-top: 1px solid var(--wood); padding-top: 1rem; }
+    .copy { font-size: .75rem; opacity: .5; }
+
+    /* ============ DESKTOP (mobile first → cresce) ============ */
+    @media (min-width: 600px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 900px) {
+      section { padding: 5rem 0; }
+      .hero .container, .lore .container { grid-template-columns: 1fr 1fr; gap: 3rem; }
+      .cards { grid-template-columns: repeat(4, 1fr); }
+      .chart-frame iframe { height: 600px; }
+    }
+    @media (max-width: 480px) {
+      .nav { justify-content: center; }
+      .btn { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header>
+    <div class="container nav">
+      <a href="#topo"><img src="logo.png" alt="Logotipo Yoshi_Cat"></a>
+      <nav>
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#como-comprar">Como Comprar</a></li>
+          <li><a href="#grafico">Gráfico</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="sobre">
+      <div class="container">
+        <div class="hero-text">
+          <h1>YOSHI_CAT</h1>
+          <p class="sub">O Gatuno da Quinta de Moscatel de Setúbal</p>
+          <p>
+            Xerife de bigode farto e olhar de aço, o Yoshi_Cat é o verdadeiro dono da quinta
+            e anda a pôr ordem na vinha. Junta-te ao bando, apanha o $YOSHI e ajuda a levar
+            os fugitivos à justiça.
+          </p>
+          <a class="btn" href="https://app.uniswap.org/explore/pools/worldchain/0x831ef49113e5ab1e6d1cd9bbf217370805f632025563f636a445290438bb9010?utm_source=share-pool&utm_medium=mobile"
+             target="_blank" rel="noopener noreferrer">COMPRAR $YOSHI</a>
+          <a class="btn btn-alt" href="https://worldcoin.org/mini-app?app_id=app_0d4b759921490adc1f2bd569fda9b53a&app_mode=mini-app"
+             target="_blank" rel="noopener noreferrer">🌍 ABRIR MINI-APP</a>
+
+          <!-- Caixa do contrato -->
+          <div>
+            <div class="contract">
+              <span class="label">Contrato</span>
+              <code title="0x3BB782303D1DD8753C603EA3887524a80Ded707E">0x3BB...707E</code>
+              <button class="copy-btn" id="copyBtn" type="button">Copiar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-img">
+          <img src="aponta_dedo.png" alt="Yoshi_Cat a apontar o dedo">
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GRÁFICO ============ -->
+    <section id="grafico">
+      <div class="container">
+        <h2 class="section-title">A Recompensa está a Crescer</h2>
+        <div class="chart-frame">
+          <iframe
+            src="https://www.defined.fi/token/worldchain/0x3bb782303d1dd8753c603ea3887524a80ded707e"
+            title="Gráfico $YOSHI – Defined.fi"
+            loading="lazy"
+            allowfullscreen></iframe>
+        </div>
+        <p class="chart-note">
+          O gráfico não carrega?
+          <a href="https://www.defined.fi/token/worldchain/0x3bb782303d1dd8753c603ea3887524a80ded707e"
+             target="_blank" rel="noopener noreferrer">Abre-o no Defined.fi</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ COMO COMPRAR ============ -->
+    <section class="how" id="como-comprar">
+      <div class="container">
+        <h2 class="section-title">Como Capturar o Yoshi</h2>
+        <div class="cards">
+          <article class="card"><span class="num">1</span>
+            <div class="icon">🦊</div>
+            <h3>Prepara a Carteira</h3>
+            <p>Instala a MetaMask ou Rabby.</p>
+          </article>
+          <article class="card"><span class="num">2</span>
+            <div class="icon">⛽</div>
+            <h3>Adiciona a Rede</h3>
+            <p>Muda para a rede World Chain.</p>
+          </article>
+          <article class="card"><span class="num">3</span>
+            <div class="icon">🔄</div>
+            <h3>Carrega o Ouro</h3>
+            <p>Adquire ETH na World Chain.</p>
+          </article>
+          <article class="card"><span class="num">4</span>
+            <div class="icon">🛡️</div>
+            <h3>Faz a Troca</h3>
+            <p>Usa o link da Uniswap e troca por $YOSHI.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ A LENDA ============ -->
+    <section class="lore" id="lenda">
+      <div class="container">
+        <div class="lore-img">
+          <img src="cartaz.png" alt="Yoshi_Cat a pregar o cartaz de Procura-se na vinha">
+        </div>
+        <div>
+          <h2>A Lenda</h2>
+          <p>
+            Dizem as más-línguas que o <strong>Yoshi_Cat</strong> nasceu entre as cepas de Moscatel,
+            em Setúbal, e que bebeu o primeiro leitinho ao pôr do sol. A quinta sempre foi dele,
+            com papéis, escritura e tudo (o gato comeu a escritura, mas isso são pormenores).
+          </p>
+          <p>
+            Até que dois porcos aldrabões, <strong>Fygmo &amp; Fygmo2</strong>, se armaram em donos
+            da propriedade e fugiram com as uvas todas. Desde então, o Yoshi anda foragido da
+            própria quinta, de chapéu de xerife e martelo na pata, a pregar cartazes de
+            “Procura-se” em cada poste da região.
+          </p>
+          <p>
+            A recompensa? Paga em <strong>$YOSHI</strong>, claro. Quem os apanhar leva ouro,
+            moscatel e o respeito eterno de um gato muito sério.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="container">
+      <div class="socials">
+        <a href="#" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+        <a href="#" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="#" target="_blank" rel="noopener noreferrer">Discord</a>
+      </div>
+      <p class="disclaimer">
+        <strong>Aviso:</strong> Este token é apenas para fins de entretenimento. Não é aconselhamento
+        financeiro. Faz a tua própria pesquisa (DYOR).
+      </p>
+      <p class="copy">© 2026 Yoshi_Cat – Dono da Quinta de Produção de Moscatel de Setúbal</p>
+    </div>
+  </footer>
+
+  <script>
+    // ============ COPIAR CONTRATO ============
+    const CONTRACT = '0x3BB782303D1DD8753C603EA3887524a80Ded707E';
+    const copyBtn = document.getElementById('copyBtn');
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(CONTRACT);
+      } catch (err) {
+        // Fallback para browsers/contextos sem clipboard API (ex.: file://)
+        const ta = document.createElement('textarea');
+        ta.value = CONTRACT;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      copyBtn.textContent = 'Copiado!';
+      setTimeout(() => (copyBtn.textContent = 'Copiar'), 2000);
+    });
+  </script>
+</body>
+</html>
